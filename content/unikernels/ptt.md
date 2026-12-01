@@ -16,6 +16,10 @@ together a whole suite of libraries for verifying, manipulating, processing
 and/or generating emails. We will therefore give a brief overview of them and
 explain how to use and deploy them.
 
+These unikernels are available on our reproducible platform:
+- [`lipap.hvt`][lipap.hvt]
+- [`nec.hvt`][nec.hvt]
+
 ## `nec`, sign incoming emails with DKIM
 
 `nec` is a unikernel that allows incoming emails to be signed and, potentially,
@@ -140,8 +144,8 @@ $ solo5-hvt --net:service=tap0 -- nec.hvt \
   --expiration 30d
 ```
 
-So one of the key points to understand about `nec` is its ‘stateless’ nature:
-it is based on your ‘password’ and the contents of your `zonefile` that `nec`
+So one of the key points to understand about `nec` is its _stateless_ nature:
+it is based on your _password_ and the contents of your `zonefile` that `nec`
 decides whether or not to add the DKIM public key. If you stop the unikernel
 and restart it a second time, as it will already have created the new entry, on
 the second run it will simply set a timer until the key expires.
@@ -158,6 +162,7 @@ First, we start an SMTP server running in the background, which `nec.hvt` can
 connect to and which saves incoming emails in the `mails/` folder.
 
 ```shell
+$ opam pin add blaze https://github.com/dinosaure/blaze
 $ mkdir mails
 $ blaze srv -o mails/ 10.0.0.1:25 &
 ```
@@ -196,7 +201,7 @@ to be integrated into an existing infrastructure such as [Postfix][postfix].
 
 As for `nec`, you simply need to run it with the additional option `--milter
 8891` (the port). This still requires configuration with your name server (as
-we saw earlier with `bind9`). Next, you need to configure `postfix`: we’ll
+we saw earlier with `bind9`). Next, you need to configure `postfix`: we'll
 assume that you only want to sign emails at the time of submission (i.e. when
 one of your users wishes to send an email under your authority).
 
@@ -441,7 +446,7 @@ $ echo 'Hello everyone!' \
 ```
 :::
 
-There you go, the mailing list system is up and running! It’s only local at the
+There you go, the mailing list system is up and running! It's only local at the
 moment, but all you need to do is specify a valid `--nameserver` (a DNS server
 such as [uncensoreddns.org][uncensoreddns] or another [unikernel][annuaire])
 and remove the `--forward-to` option from `lipap` (so that emails can be sent
@@ -494,3 +499,5 @@ here is a comprehensive list of them so that you have all the pieces to hand:
 [ocaml-dmarc]: https://github.com/dinosaure/ocaml-dmarc
 [uspf]: https://github.com/mirage/uspf
 [emile]: https://github.com/mirage/emile
+[lipap.hvt]: https://builds.robur.coop/job/lipap/build/latest
+[nec.hvt]: https://builds.robur.coop/job/nec/build/latest
