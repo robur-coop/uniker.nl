@@ -19,9 +19,6 @@ On this page, we will deploy it on a Debian 13 server with `solo5-hvt`,
 configure `nftables`, and make everything survive a reboot. You will need root
 access and KVM (`/dev/kvm` must exist).
 
-Next, for those who are interested, we'll also explain how to deploy such a
-service via [`aussi`][aussi] and Docker.
-
 ## Install everything
 
 As with all our unikernels, you'll need to install Solo5. We'll also be
