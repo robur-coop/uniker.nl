@@ -10,9 +10,9 @@ authors:
     url: https://din.osau.re/
 ---
 
-`wgd` is a [WireGuard][WIreGuard] server as a unikernel: a small virtual
+`wgd` is a [WireGuard][WireGuard] server as a unikernel: a small virtual
 machine that contains only the protocol, its cryptography and a network stack,
-all written in OCaml. You clients don't change: they still use `wg-quick` or
+all written in OCaml. Your clients don't change: they still use `wg-quick` or
 the usual WireGuard applications.
 
 On this page, we will deploy it on a Debian 13 server with `solo5-hvt`,
@@ -61,9 +61,67 @@ text, but via our server.
 
 Next, these destinations will attempt to reply to our server, and our unikernel
 will encrypt these replies before sending them back to the client.
-
 This is essentially what a VPN does. Of course, there are other ways to deploy
 and configure the network, but this is the most common setup.
+
+<svg width="630" height="402" viewBox="0 0 630 402" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+  </defs>
+  <rect width="630" height="402" fill="#1a1a1a"/>
+  <g transform="translate(290, -10)">
+    <line x1="-240" y1="250" x2="-110" y2="250" stroke="#ffffff" stroke-width="2"/>
+    <line x1="-240" y1="245" x2="-240" y2="255" stroke="#ffffff" stroke-width="2"/>
+    <line x1="-110" y1="245" x2="-110" y2="255" stroke="#ffffff" stroke-width="2"/>
+    <rect x="-215.8" y="240.6" width="81.60000000000001" height="18.8" fill="#1a1a1a"/>
+    <text x="-175" y="254.66666666666666" font-family="monospace" font-size="14" fill="#ffffff" text-anchor="middle">0.0.0.0/0</text>
+    <rect x="40" y="130" width="90" height="40" stroke="#ffffff" stroke-width="2" fill="none" stroke-linejoin="round"/>
+    <line x1="0" y1="230" x2="0" y2="290" stroke="#ffffff" stroke-width="2"/>
+    <line x1="5" y1="230" x2="-5" y2="230" stroke="#ffffff" stroke-width="2"/>
+    <line x1="5" y1="290" x2="-5" y2="290" stroke="#ffffff" stroke-width="2"/>
+    <rect x="-36.6" y="250.6" width="73.2" height="18.8" fill="#1a1a1a"/>
+    <text x="0" y="264.6666666666667" font-family="monospace" font-size="14" fill="#ffffff" text-anchor="middle">10.1.0.1</text>
+    <line x1="0" y1="120" x2="0" y2="180" stroke="#ffffff" stroke-width="2"/>
+    <line x1="5" y1="120" x2="-5" y2="120" stroke="#ffffff" stroke-width="2"/>
+    <line x1="5" y1="180" x2="-5" y2="180" stroke="#ffffff" stroke-width="2"/>
+    <rect x="-36.6" y="140.6" width="73.2" height="18.8" fill="#1a1a1a"/>
+    <text x="0" y="154.66666666666666" font-family="monospace" font-size="14" fill="#ffffff" text-anchor="middle">10.0.0.1</text>
+    <line x1="170" y1="120" x2="170" y2="180" stroke="#ffffff" stroke-width="2"/>
+    <line x1="175" y1="120" x2="165" y2="120" stroke="#ffffff" stroke-width="2"/>
+    <line x1="175" y1="180" x2="165" y2="180" stroke="#ffffff" stroke-width="2"/>
+    <rect x="133.4" y="140.6" width="73.2" height="18.8" fill="#1a1a1a"/>
+    <text x="170" y="154.66666666666666" font-family="monospace" font-size="14" fill="#ffffff" text-anchor="middle">10.0.0.2</text>
+    <rect x="220" y="120" width="70" height="170" stroke="#ffffff" stroke-width="2" fill="none" stroke-linejoin="round"/>
+    <text x="240" y="200" font-family="monospace" font-size="18" fill="#ffffff"><tspan x="240" dy="0">wgd</tspan></text>
+    <text x="52" y="150" font-family="monospace" font-size="10" fill="#ffffff"><tspan x="52" dy="0">tap-service</tspan></text>
+    <rect x="40" y="240" width="90" height="40" stroke="#ffffff" stroke-width="2" fill="none" stroke-linejoin="round"/>
+    <text x="52" y="260" font-family="monospace" font-size="10" fill="#ffffff"><tspan x="52" dy="0">tap-private</tspan></text>
+    <line x1="170" y1="230" x2="170" y2="290" stroke="#ffffff" stroke-width="2"/>
+    <line x1="175" y1="230" x2="165" y2="230" stroke="#ffffff" stroke-width="2"/>
+    <line x1="175" y1="290" x2="165" y2="290" stroke="#ffffff" stroke-width="2"/>
+    <rect x="133.4" y="250.6" width="73.2" height="18.8" fill="#1a1a1a"/>
+    <text x="170" y="264.6666666666667" font-family="monospace" font-size="14" fill="#ffffff" text-anchor="middle">10.1.0.2</text>
+    <rect x="-240" y="180" width="130" height="50" stroke="#ffffff" stroke-width="2" fill="none" stroke-linejoin="round"/>
+    <text x="-187" y="200" font-family="monospace" font-size="10" fill="#ffffff"><tspan x="-187" dy="0">eth0</tspan></text>
+    <line x1="-110" y1="160" x2="-240" y2="160" stroke="#ffffff" stroke-width="2"/>
+    <line x1="-110" y1="165" x2="-110" y2="155" stroke="#ffffff" stroke-width="2"/>
+    <line x1="-240" y1="165" x2="-240" y2="155" stroke="#ffffff" stroke-width="2"/>
+    <rect x="-228.4" y="150.6" width="106.80000000000001" height="18.8" fill="#1a1a1a"/>
+    <text x="-175" y="164.66666666666666" font-family="monospace" font-size="14" fill="#ffffff" text-anchor="middle">203.0.113.10</text>
+    <text x="86" y="70" font-family="monospace" font-size="10" fill="#ffffff"><tspan x="86" dy="0">dnat udp/51820</tspan></text>
+    <path d="M 170 220 L 170 190 L 0 190 L 0 220" stroke="#4444ff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 0 220 L -7.499999999999998 207.00961894323342 M 0 220 L 7.4999999999999964 207.00961894323342" stroke="#4444ff" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M 0 300 L 0 330 L -70 330 L -70 250 L -100 250" stroke="#4444ff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -100 250 L -87.00961894323342 242.5 M -100 250 L -87.00961894323342 257.5" stroke="#4444ff" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <text x="-64" y="338" font-family="monospace" font-size="10" fill="#ffffff"><tspan x="-64" dy="0">masquerade</tspan><tspan x="-64" dy="12">192.168.2.0/24</tspan></text>
+    <path d="M -100 160 L -70 160 L -70 80 L 170 80 L 170 110" stroke="#44ff44" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 170 110 L 162.5 97.00961894323342 M 170 110 L 177.5 97.00961894323342" stroke="#44ff44" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M -240 80 L -210 80" stroke="#4444ff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="-200" y="80" font-family="monospace" font-size="10" fill="#ffffff"><tspan x="-200" dy="0">decrypted</tspan></text>
+    <path d="M -240 110 L -210 110" stroke="#44ff44" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="-200" y="110" font-family="monospace" font-size="10" fill="#ffffff"><tspan x="-200" dy="0">encrypted</tspan></text>
+  </g>
+  <text x="540" y="392" font-family="monospace" font-size="12" fill="#666" opacity="0.3">asciilogic.com</text>
+</svg>
 
 Based on this layout, our unikernel requires three network interfaces:
 - A `service` interface which consume or emit encrypted WireGuard packets
@@ -73,8 +131,8 @@ Based on this layout, our unikernel requires three network interfaces:
 
 There are two elements left for us to continue with this tutorial, which only
 you can determine:
-1) your public interface
-2) your public IP address
+1) your public interface, used by the firewall rules on the server;
+2) your public IP address, which your clients will use to reach the server
 
 `ip route show default` can help you. For this tutorial, we will assume that
 your public interface is **eth0** and your public IP address is
@@ -195,8 +253,8 @@ Finally, we need to enable IP forwarding. Please note that, with regard to
 IPv6, your public IPv6 address may be assigned via a router advertisement. In
 this case, you must also add `net.ipv6.conf.eth0.accept_ra = 2`.
 
-```
-$ cat > /etc/sysctl.d/90-wgd.conf <<EOF
+```shell
+$ sudo tee /etc/sysctl.d/90-wgd.conf > /dev/null <<EOF
 net.ipv4.ip_forward = 1
 net.ipv6.conf.all.forwarding = 1
 EOF
@@ -317,7 +375,7 @@ unikernel.
 
 And we also accept decrypted packets between our unikernel and the Internet.
 
-```
+```shell
     iifname $PRIVATE oifname $WAN ip saddr $PEERS accept
     iifname $PRIVATE oifname $WAN ip6 saddr $PEERS6 accept
 ```
@@ -353,9 +411,9 @@ service, whilst the ability to _forward_ packets applies to all interfaces.
 This depends, of course, on your network topology and configuration.
 
 ```shell
-$ nft -c -f /etc/wgd/wgd.nft
-$ nft -f /etc/wgd/wgd.nft
-$ nft list table inet wgd
+$ sudo nft -c -f /etc/wgd/wgd.nft
+$ sudo nft -f /etc/wgd/wgd.nft
+$ sudo nft list table inet wgd
 ```
 
 You can delete all these rules using `nft delete table inet wgd`.
@@ -368,9 +426,9 @@ by default. The following rules add exceptions for our interfaces only; and our
 `wgd` table still filters this traffic.
 
 ```shell
-$ ufw route allow in on tap-service
-$ ufw route allow out on tap-service
-$ ufw route allow in on tap-private
+$ sudo ufw route allow in on tap-service
+$ sudo ufw route allow out on tap-service
+$ sudo ufw route allow in on tap-private
 ```
 
 ### First launch 
@@ -385,7 +443,7 @@ We start our unikernel as the user `wgd`; we must also be a member of the `kvm`
 group so that we can start a unikernel.
 
 ```shell
-$ setpriv --reuid=wgd --regid=wgd --groups=kvm \
+$ sudo setpriv --reuid=wgd --regid=wgd --groups=kvm \
   solo5-hvt --mem=64 \
 ```
 
@@ -466,7 +524,7 @@ $ for t in service private metrics; do
 This is where we create our interfaces that `systemd-networkd` can manage.
 
 ```shell
-    cat > 50-tap-$t.netdev <<EOF
+    sudo tee 50-tap-$t.netdev > /dev/null <<EOF
 [NetDev]
 Name=tap-$t
 Kind=tap
@@ -475,7 +533,7 @@ Kind=tap
 User=wgd
 Group=wgd
 EOF
-    cat > 50-tap-$t.network <<EOF
+    sudo tee 50-tap-$t.network > /dev/null <<EOF
 [Match]
 Name=tap-$t
 
@@ -492,9 +550,9 @@ EOF
 We specify the configuration for `service` and `private` (by assigning them the
 correct IP addresses and routes).
 
-```
-$ echo "Address=10.0.0.1/24" >> 50-tap-service.network
-$ cat >> 50-tap-private.network <<EOF
+```shell
+$ echo "Address=10.0.0.1/24" | sudo tee -a 50-tap-service.network > /dev/null
+$ sudo tee -a 50-tap-private.network > /dev/null <<EOF
 Address=10.1.0.1/24
 Address=fd00:1::1/64
 
@@ -555,8 +613,8 @@ We're going to save some of our settings in a file called `/etc/wgd/wgd.env` so
 that we only need to edit this file to add or remove peers.
 
 ```shell
-$ install -m 0600 /dev/null /etc/wgd/wgd.env
-$ cat > /etc/wgd/wgd.env <<EOF
+$ sudo install -m 0600 /dev/null /etc/wgd/wgd.env
+$ sudo tee /etc/wgd/wgd.env > /dev/null <<EOF
 ARGS="--ipv4=10.0.0.2/24 --ipv4-gateway=10.0.0.1 \
   --private-ipv4=10.1.0.2/24 --private-ipv4-gateway=10.1.0.1 \
   --private-ipv6=fd00:1::2/64 --private-ipv6-gateway=fd00:1::1 \
@@ -570,7 +628,7 @@ We can create the file required by `systemd` to specify how to start our
 unikernel.
 
 ```shell
-$ cat >/etc/systemd/system/wgd.service<<'EOF'
+$ sudo tee /etc/systemd/system/wgd.service > /dev/null <<'EOF'
 [Unit]
 Description=WireGuard unikernel (wgd)
 Wants=systemd-networkd.service wgd-nft.service
@@ -617,7 +675,7 @@ and only three network interfaces.
 This does not make our implementation more secure than the official one, which
 is far more widely used and reviewed. But if `wgd` were compromised, the
 attacker would still have to escape the virtual machine to reach your server.
-They would, howver, have access to the private key and the traffic of your
+They would, however, have access to the private key and the traffic of your
 peers.
 
 [wireguard]: https://www.wireguard.com/
